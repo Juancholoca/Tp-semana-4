@@ -1,33 +1,29 @@
-// import static org.junit.jupiter.api.Assertions.assertEquals;
-
-// import org.junit.jupiter.api.Test;
 
 import java.util.Scanner;
+import java.util.ArrayList;
 
 public class Main {
   public static void main(String[] args) {
     Scanner scanner = new Scanner(System.in);
+    ArrayList<String> productos = new ArrayList<>();
 
-    System.out.println("Ingrese la cantidad de productos: ");
-    int cantidad = scanner.nextInt();
-    
-    for(int i = 0; i < cantidad; i++){
-        System.out.println("Cuántos productos quiere llevar?: ");
-        String cantidad = scanner.nextLine();
+    System.out.print("¿Cuántos productos va a ingresar? ");
+    int cantidadProductos = scanner.nextInt();
+    scanner.nextLine(); // Consumir el salto de línea
+
+    // Usar for para leer los nombres de los productos
+    for(int i = 0; i < cantidadProductos; i++){
+        System.out.print("Ingrese el nombre del producto " + (i + 1) + ": ");
+        String nombreProducto = scanner.nextLine();
+        productos.add(nombreProducto);
     }
 
-    System.out.println("Ingrese el nombre del producto: ");
-      String nombre = scanner.nextLine();
-
-      System.out.println("Ingrese el precio del producto: ");
-      String precio = scanner.nextLine();
-
-    System.out.println("Lista de compra: ");
-    System.out.println("Producto: " + nombre);
-    System.out.println("Precio: " + precio);
-    System.out.println("Cantidad: " + cantidad);
-    System.out.println("Total: " + (precio * cantidad));
+    // Mostrar la lista completa al final
+    System.out.println("\n=== LISTA DE COMPRAS ===");
+    for(int i = 0; i < productos.size(); i++){
+        System.out.println((i + 1) + ". " + productos.get(i));
+    }
     
-
+    scanner.close();
   }
 }
