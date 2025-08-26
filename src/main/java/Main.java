@@ -1,4 +1,3 @@
-
 import java.util.Scanner;
 
 public class Main {
@@ -23,7 +22,6 @@ public class Main {
   
   static class Auto extends Vehiculos {
     int numeroPuertas;
-    
     public Auto(String marca, String modelo, int anio, int numeroPuertas) {
       super(marca, modelo, anio);
       this.numeroPuertas = numeroPuertas;
@@ -37,7 +35,6 @@ public class Main {
   
   static class Moto extends Vehiculos {
     int tipoManubrio;
-    
     public Moto(String marca, String modelo, int anio, int tipoManubrio) {
       super(marca, modelo, anio);
       this.tipoManubrio = tipoManubrio;
@@ -52,14 +49,11 @@ public class Main {
   public static void main(String[] args) {
     Scanner scanner = new Scanner(System.in);
     
-    // Crear objetos de Auto y Moto
     Auto auto1 = new Auto("Toyota", "Corolla", 2022, 4);
     Auto auto2 = new Auto("Honda", "Civic", 2021, 2);
-    
     Moto moto1 = new Moto("Yamaha", "R1", 2023, 1);
     Moto moto2 = new Moto("Kawasaki", "Ninja", 2022, 2);
     
-    // Llamar a los métodos mostrarDetalles() para mostrar toda la información
     System.out.println("=== INFORMACIÓN DE AUTOS ===");
     System.out.println("\nAuto 1:");
     auto1.mostrarDetalles();
@@ -74,6 +68,5 @@ public class Main {
     System.out.println("\nMoto 2:");
     moto2.mostrarDetalles();
     
-    scanner.close();
   }
 }
