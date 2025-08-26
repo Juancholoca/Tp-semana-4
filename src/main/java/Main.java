@@ -1,72 +1,133 @@
+
 import java.util.Scanner;
 
 public class Main {
   
-  static class Vehiculos {
-    String marca;
-    String modelo;
-    int anio;
+  // Clase Vehiculo con atributos privados
+  static class Vehiculo {
+    private String marca;
+    private double velocidad;
     
-    public Vehiculos(String marca, String modelo, int anio) {
+    // Constructor con parámetros
+    public Vehiculo(String marca, double velocidad) {
       this.marca = marca;
-      this.modelo = modelo;
-      this.anio = anio;
+      this.velocidad = velocidad;
     }
     
-    public void mostrarDetalles() {
+    // Getters
+    public String getMarca() {
+      return marca;
+    }
+    
+    public double getVelocidad() {
+      return velocidad;
+    }
+    
+    // Setters
+    public void setMarca(String marca) {
+      this.marca = marca;
+    }
+    
+    public void setVelocidad(double velocidad) {
+      this.velocidad = velocidad;
+    }
+    
+    // Método mostrarInfo()
+    public void mostrarInfo() {
       System.out.println("Marca: " + marca);
-      System.out.println("Modelo: " + modelo);
-      System.out.println("Año: " + anio);
+      System.out.println("Velocidad: " + velocidad + " km/h");
+    }
+    
+    // Sobreescribir toString()
+    @Override
+    public String toString() {
+      return "Vehiculo{marca='" + marca + "', velocidad=" + velocidad + " km/h}";
+    }
+    
+    // Método mover()
+    public void mover() {
+      System.out.println("El vehículo se está moviendo");
     }
   }
   
-  static class Auto extends Vehiculos {
-    int numeroPuertas;
-    public Auto(String marca, String modelo, int anio, int numeroPuertas) {
-      super(marca, modelo, anio);
-      this.numeroPuertas = numeroPuertas;
+  // Clase VehiculoDeportivo (independiente, no hereda)
+  static class VehiculoDeportivo {
+    private String marca;
+    private double velocidad;
+    private boolean turbo;
+    
+    // Constructor con parámetros
+    public VehiculoDeportivo(String marca, double velocidad, boolean turbo) {
+      this.marca = marca;
+      this.velocidad = velocidad;
+      this.turbo = turbo;
     }
     
-    public void mostrarDetalles() {
-      super.mostrarDetalles();
-      System.out.println("Numero de puertas: " + numeroPuertas);
-    }
-  }
-  
-  static class Moto extends Vehiculos {
-    int tipoManubrio;
-    public Moto(String marca, String modelo, int anio, int tipoManubrio) {
-      super(marca, modelo, anio);
-      this.tipoManubrio = tipoManubrio;
+    // Getters
+    public String getMarca() {
+      return marca;
     }
     
-    public void mostrarDetalles() {
-      super.mostrarDetalles();
-      System.out.println("Tipo de manubrio: " + tipoManubrio);
+    public double getVelocidad() {
+      return velocidad;
+    }
+    
+    public boolean isTurbo() {
+      return turbo;
+    }
+    
+    // Setters
+    public void setMarca(String marca) {
+      this.marca = marca;
+    }
+    
+    public void setVelocidad(double velocidad) {
+      this.velocidad = velocidad;
+    }
+    
+    public void setTurbo(boolean turbo) {
+      this.turbo = turbo;
+    }
+    
+    // Método mostrarInfo()
+    public void mostrarInfo() {
+      System.out.println("Marca: " + marca);
+      System.out.println("Velocidad: " + velocidad + " km/h");
+      System.out.println("Turbo: " + (turbo ? "Activado" : "Desactivado"));
+    }
+    
+    // Método mover()
+    public void mover() {
+      System.out.println("El vehículo deportivo acelera con turbo");
     }
   }
   
   public static void main(String[] args) {
-    Scanner scanner = new Scanner(System.in);
+    System.out.println("=== EJERCICIO 1 - POO BÁSICO ===\n");
     
-    Auto auto1 = new Auto("Toyota", "Corolla", 2022, 4);
-    Auto auto2 = new Auto("Honda", "Civic", 2021, 2);
-    Moto moto1 = new Moto("Yamaha", "R1", 2023, 1);
-    Moto moto2 = new Moto("Kawasaki", "Ninja", 2022, 2);
+    // Crear instancias usando constructor con parámetros
+    Vehiculo vehiculo1 = new Vehiculo("Toyota", 120.5);
+    VehiculoDeportivo deportivo1 = new VehiculoDeportivo("Ferrari", 300.0, true);
     
-    System.out.println("=== INFORMACIÓN DE AUTOS ===");
-    System.out.println("\nAuto 1:");
-    auto1.mostrarDetalles();
+    // Probar métodos de la clase Vehiculo
+    System.out.println("=== VEHÍCULO NORMAL ===");
+    vehiculo1.mostrarInfo();
+    System.out.println("toString(): " + vehiculo1.toString());
+    vehiculo1.mover();
     
-    System.out.println("\nAuto 2:");
-    auto2.mostrarDetalles();
+    System.out.println("\n=== VEHÍCULO DEPORTIVO ===");
+    deportivo1.mostrarInfo();
+    deportivo1.mover();
     
-    System.out.println("\n=== INFORMACIÓN DE MOTOS ===");
-    System.out.println("\nMoto 1:");
-    moto1.mostrarDetalles();
+    // Demostrar uso de getters y setters
+    System.out.println("\n=== MODIFICANDO ATRIBUTOS CON SETTERS ===");
+    vehiculo1.setVelocidad(150.0);
+    deportivo1.setTurbo(false);
     
-    System.out.println("\nMoto 2:");
-    moto2.mostrarDetalles();
+    System.out.println("Vehículo después de cambio:");
+    System.out.println("Velocidad: " + vehiculo1.getVelocidad() + " km/h");
     
+    System.out.println("Vehículo deportivo después de cambio:");
+    System.out.println("Turbo: " + (deportivo1.isTurbo() ? "Activado" : "Desactivado"));
   }
 }
