@@ -2,21 +2,21 @@
 public class Main {
   
   public static void main(String[] args) {
-    System.out.println("=== EJERCICIO 1 - POO BÁSICO ===\n");
+    System.out.println("EJERCICIO 1\n");
     
     Vehiculo vehiculo1 = new Vehiculo("Toyota", 120.5);
     VehiculoDeportivo deportivo1 = new VehiculoDeportivo("Ferrari", 300.0, true);
     
-    System.out.println("=== VEHÍCULO NORMAL ===");
+    System.out.println("--- VEHÍCULO NORMAL ---");
     vehiculo1.mostrarInfo();
     System.out.println("toString(): " + vehiculo1.toString());
     vehiculo1.mover();
     
-    System.out.println("\n=== VEHÍCULO DEPORTIVO ===");
+    System.out.println("\n--- VEHÍCULO DEPORTIVO ---");
     deportivo1.mostrarInfo();
     deportivo1.mover();
     
-    System.out.println("\n=== MODIFICANDO ATRIBUTOS CON SETTERS ===");
+    System.out.println("\n--- MODIFICANDO ATRIBUTOS CON SETTERS ---");
     vehiculo1.setVelocidad(150.0);
     deportivo1.setTurbo(false);
     

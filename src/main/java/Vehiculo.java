@@ -1,4 +1,3 @@
-
 public class Vehiculo {
     private String marca;
     private double velocidad;
